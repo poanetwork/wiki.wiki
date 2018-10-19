@@ -10,7 +10,7 @@
 
     After infrastructure is deployed, stop parity on all of the nodes and remove existing data directory, because you will have to make a different ceremony: `rm -rf parity_data/{cache,chains}`.
 
-1. Make `spec.json` like this: https://gist.githubusercontent.com/varasev/d7dda875bda0e01859384a4cf1af9063/raw/33f1c654410253e5f9c4fc54c0724a5e6f7b8cf8/spec.json
+1. Make `spec.json` like this: https://raw.githubusercontent.com/poanetwork/wiki/master/assets/configs/spec.json
 
     The important parameters are:
     - `engine.authorityRound.params.blockReward` must be `0x0`
@@ -18,7 +18,7 @@
     - `params.networkID` must be ID of your network
     - `genesis.gasLimit` - change it if needed
 
-2. `node.toml` for Parity node should be as follows: https://gist.githubusercontent.com/varasev/a0ceb91d8023d0d94bdc293f39955d3e/raw/bbeeb409ff24cf8048ede982a3d2a04ded7ec00e/node.toml
+2. `node.toml` for Parity node should be as follows: https://raw.githubusercontent.com/poanetwork/wiki/master/assets/configs/node.toml
 
     **Note**: this toml is only for validator's node (including `Master of Ceremony` node).
 
