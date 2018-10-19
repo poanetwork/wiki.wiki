@@ -8,6 +8,12 @@
 
 0. Deploy infrastructure using https://github.com/poanetwork/deployment-terraform with at least 3 validator nodes and at least 2 bootnodes out of balancer, one of them should be used for blockscout later.
 
+   Use the following terraform options to install latest parity binary
+   ```yaml
+   PARITY_BIN_LOC: "https://releases.parity.io/v2.1.3/x86_64-unknown-linux-gnu/parity"
+   PARITY_BIN_SHA256: "47b41e65e2b2622ddebc57a5742f024076d996e5578eef44c6454e8b59b8689a"
+   ```
+
     After infrastructure is deployed, stop parity on all of the nodes and remove existing data directory, because you will have to make a different ceremony: `rm -rf parity_data/{cache,chains}`.
 
     On the bootnode for blockscout, add/replace the following sections to `node.toml` file
