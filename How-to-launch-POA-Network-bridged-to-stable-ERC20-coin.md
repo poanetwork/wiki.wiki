@@ -140,7 +140,7 @@
     
 9. On this step validators and owners are generating keys for the bridge.
 
-10. `Master of Ceremony` adds the addresses of bridge validators (`VALIDATORS`) and the address of bridge deployment account (`DEPLOYMENT_ACCOUNT`) into `Certifier` contract - call its `certify` method. [How to do that with MEW](#how-to-call-contracts-method-with-myetherwallet).
+10. `Master of Ceremony` adds the addresses of bridge validators (`VALIDATORS`), the address of bridge deployment account (`DEPLOYMENT_ACCOUNT`), and HomeOwner's address into `Certifier` contract - call its `certify` method. [How to do that with MEW](#how-to-call-contracts-method-with-myetherwallet).
 
 11. Deploy bridge contracts:
 
@@ -251,7 +251,7 @@
 
 13. Set the address of `RewardByBlock` contract in the bridge.
 
-    - Edit `deploy/src/utils/setBlockReward.js` to add deployment account private key and its address (HomeOwner's address):
+    - Edit `deploy/src/utils/setBlockReward.js` to add deployment account private key and its address:
 
         ```diff
         diff --git a/deploy/src/utils/setBlockReward.js b/deploy/src/utils/setBlockReward.js
@@ -525,7 +525,7 @@
 
 22. Start network validators' nodes.
 
-23. Remove initial keys and deployment account from `Certifier` contract calling its `revoke` method. [How to call contract's method with MEW](#how-to-call-contracts-method-with-myetherwallet).
+23. Remove initial keys, deployment account's address, and HomeOwner's address from `Certifier` contract calling its `revoke` method. [How to call contract's method with MEW](#how-to-call-contracts-method-with-myetherwallet).
 
 24. Launch bridge nodes.
 
