@@ -525,7 +525,7 @@
 
 22. Start network validators' nodes.
 
-23. Remove initial keys, deployment account, and home owner's address from `Certifier` contract calling its `revoke` method. [How to call contract's method with MEW](#how-to-call-contracts-method-with-myetherwallet).
+23. Remove initial keys and deployment account from `Certifier` contract calling its `revoke` method. [How to call contract's method with MEW](#how-to-call-contracts-method-with-myetherwallet).
 
 24. Launch bridge nodes.
 
