@@ -251,7 +251,7 @@
 
 13. Set the address of `RewardByBlock` contract in the bridge.
 
-    - Edit `deploy/src/utils/setBlockReward.js` to add home owner private key and its address:
+    - Edit `deploy/src/utils/setBlockReward.js` to add homeowner private key and its address:
 
         ```diff
         diff --git a/deploy/src/utils/setBlockReward.js b/deploy/src/utils/setBlockReward.js
@@ -268,8 +268,8 @@
         -const DEPLOYMENT_ACCOUNT_ADDRESS = privateKeyToAddress(DEPLOYMENT_ACCOUNT_PRIVATE_KEY)
         +//const DEPLOYMENT_ACCOUNT_ADDRESS = privateKeyToAddress(DEPLOYMENT_ACCOUNT_PRIVATE_KEY)
         +
-        +const DEPLOYMENT_ACCOUNT_PRIVATE_KEY = "64 hex symbols"; // home owner's private key
-        +const DEPLOYMENT_ACCOUNT_ADDRESS = "0xHOME_OWNER"; // home owner's address
+        +const DEPLOYMENT_ACCOUNT_PRIVATE_KEY = "64 hex symbols"; // homeowner's private key
+        +const DEPLOYMENT_ACCOUNT_ADDRESS = "0xHOME_OWNER"; // homeowner's address
 
          async function setBlockReward() {
            const homeNonce = await web3Home.eth.getTransactionCount(DEPLOYMENT_ACCOUNT_ADDRESS)
