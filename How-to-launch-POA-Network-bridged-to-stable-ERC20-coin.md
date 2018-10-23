@@ -147,7 +147,7 @@
     - Clone the repo:
     
         ```bash
-        $ git clone -b erc20-to-native-#79 https://github.com/poanetwork/poa-bridge-contracts.git
+        $ git clone -b develop https://github.com/poanetwork/poa-bridge-contracts.git
         $ cd poa-bridge-contracts
         ```
 
