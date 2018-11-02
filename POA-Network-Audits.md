@@ -20,4 +20,5 @@
     * [https://trustwalletapp.com/](https://trustwalletapp.com/)
 
 ### Cryptography
-* [threshold-crypto Audit](Threshold-Crypto-Audit) by Jean-Philippe Aumasson 
+* [threshold-crypto Audit](Threshold-Crypto-Audit) 
+    * By Jean-Philippe Aumasson 

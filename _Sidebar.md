@@ -28,7 +28,7 @@
         * [2018-01-29](HFs-Core-2018-01-29)
         * [2018-10-22](HFs-Core-2018-10-22)
 * POA
-    * [What is POA](What-is-POA) 
+    * [About POA](What-is-POA) 
     * [White Paper](POA-Network-Whitepaper)
     * [Token Sale Info](POA-Token-Sale-Info)
     * [Token Supply](POA-Token-Supply)

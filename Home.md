@@ -36,7 +36,7 @@ POA Network is the first Ethereum-based public network with Proof of Authority c
         * [2018-01-29](https://github.com/poanetwork/wiki/wiki/HFs-Core-2018-01-29)
         * [2018-10-22](https://github.com/poanetwork/wiki/wiki/HFs-Core-2018-10-22)
 * POA
-    * [What is POA](https://github.com/poanetwork/wiki/wiki/What-is-POA)
+    * [About POA](https://github.com/poanetwork/wiki/wiki/What-is-POA)
     * [White Paper](https://github.com/poanetwork/wiki/wiki/POA-Network-Whitepaper)
     * [Token Sale Info](https://github.com/poanetwork/wiki/wiki/POA-Token-Sale-Info)
     * [Token Supply](https://github.com/poanetwork/wiki/wiki/POA-Token-Supply)
