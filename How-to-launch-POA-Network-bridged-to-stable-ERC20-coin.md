@@ -4,11 +4,11 @@
 - [How to use DApps for governance in your PoA network](#how-to-use-dapps-for-governance-in-your-poa-network)
 - [How to call contract's method with MyEtherWallet](#how-to-call-contracts-method-with-myetherwallet)
 
-## Steps to setup
+## Setup Steps
 
 0. Deploy infrastructure using https://github.com/poanetwork/deployment-terraform with at least 3 validator nodes and at least 2 bootnodes out of balancer, one of them should be used for blockscout later.
 
-   Use the following terraform options to install latest parity binary
+   Use the following terraform options to install latest parity binary.
    ```yaml
    PARITY_BIN_LOC: "https://releases.parity.io/v2.1.3/x86_64-unknown-linux-gnu/parity"
    PARITY_BIN_SHA256: "47b41e65e2b2622ddebc57a5742f024076d996e5578eef44c6454e8b59b8689a"
@@ -16,7 +16,7 @@
 
     After infrastructure is deployed, stop parity on all of the nodes and remove existing data directory, because you will have to make a different ceremony: `rm -rf parity_data/{cache,chains}`.
 
-    On the bootnode for blockscout, add/replace the following sections to `node.toml` file
+    On the bootnode for blockscout, add/replace the following sections in the `node.toml` file.
     ```toml
     [rpc]
     apis = ["web3","eth","net", "parity", "traces"]
@@ -34,7 +34,7 @@
     apis = ["web3","eth","net","parity", "pubsub", "traces"]
     ```
 
-    Also, add the following section into `/etc/nginx/conf.d/default.conf` file to enable websockets
+    Also, add the following section into the `/etc/nginx/conf.d/default.conf` file to enable websockets.
     ```
     location /ws {
       proxy_set_header Host localhost:8546;
@@ -63,7 +63,7 @@
 
     When configuring blockscout (see below), you need to assign a public domain name to this node (make sure 443 port is open), e.g. `https://blockscout-node-trace-ws.nowhere` and use it for blockscout configuration, along with `wss://blockscout-node-trace-ws.nowhere/ws` for web-sockets.
 
-1. Make `spec.json` like this: https://raw.githubusercontent.com/poanetwork/wiki/master/assets/configs/spec.json
+1. Make a `spec.json` like this: https://raw.githubusercontent.com/poanetwork/wiki/master/assets/configs/spec.json.
 
     The important parameters are:
     - `engine.authorityRound.params.blockReward` must be `0x0`
@@ -73,7 +73,7 @@
 
 2. `node.toml` for Parity node should be as follows: https://raw.githubusercontent.com/poanetwork/wiki/master/assets/configs/node.toml
 
-    **Note**: this toml is only for validator's node (including `Master of Ceremony` node).
+    **Note**: this toml is only for a validator's node (including the `Master of Ceremony` node).
 
     - `parity.chain` must be a path to spec.json
     - `account.unlock` must contain the `Master of Ceremony` address
