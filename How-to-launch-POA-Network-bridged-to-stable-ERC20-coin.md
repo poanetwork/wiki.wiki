@@ -139,6 +139,7 @@
     - Restart Parity.
     
 9. On this step validators and owners are generating keys for the bridge.
+**Note**: it is important that `deployment account` for bridge and all `validator`s accounts have some coins on the foreign side of the network. Coins are required to deploy bridge contracts, initialize it, and then validators use coin to pay for txs on the foreign side. 
 
 10. `Master of Ceremony` adds the addresses of bridge validators (`VALIDATORS`), the address of bridge deployment account (`DEPLOYMENT_ACCOUNT`), and HomeOwner's address into `Certifier` contract - call its `certify` method. [How to do that with MEW](#how-to-call-contracts-method-with-myetherwallet).
 
