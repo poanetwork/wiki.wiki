@@ -1,6 +1,8 @@
-% POA Network threshold crypto audit
-% Jean-Philippe Aumasson
-% 20181024
+```
+POA Network threshold crypto audit
+Jean-Philippe Aumasson
+2018-10-24
+```
 
 # Introduction
 
