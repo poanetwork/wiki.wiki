@@ -582,7 +582,7 @@ In order to use DApp in your network you should perform the next steps:
 1. Fork [poa-chain-spec](https://github.com/poanetwork/poa-chain-spec) repo and create the branch for your network.
 
     DApps use the following files and directories from `poa-chain-spec`:
-    - `abis` (contains the ABIs of consensus contracts). Make sure you only have ABI in each `*.abi.json` file (not combined json obtained by solc compiler);
+    - `abis` (contains the ABIs of consensus contracts). Make sure you only have ABI in each `*.abi.json` file (not combined json obtained by solc compiler). [The example of the correct .abi.json file](https://github.com/poanetwork/poa-chain-spec/blob/1240457278bbb7157717b642dc0901084c829499/abis/BallotsStorage.abi.json);
     - `contracts.json` (contains the addresses of consensus contracts and the address of `Master of Ceremony`).
 
 2. Edit `src/constants.js` changing the following things:
