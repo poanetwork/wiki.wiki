@@ -1,5 +1,5 @@
 ## Contents
-- [Steps to setup](#steps-to-setup)
+- [Setup steps](#setup-steps)
 - [How to launch Bridge UI Application](#how-to-launch-bridge-ui-application)
 - [How to use DApps for governance in your PoA network](#how-to-use-dapps-for-governance-in-your-poa-network)
 - [How to call contract's method with MyEtherWallet](#how-to-call-contracts-method-with-myetherwallet)
