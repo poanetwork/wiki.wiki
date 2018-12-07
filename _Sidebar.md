@@ -44,3 +44,6 @@
        *   [Validator Keys and Passwords](Validator-Keys-and-Passwords)
 * POA Network Bridged to Stable ERC20 coin
     * [How to launch](How-to-launch-POA-Network-bridged-to-stable-ERC20-coin)
+
+* Technical guides
+    * [How to setup and configure AWS AutoScaling](https://github.com/poanetwork/wiki/wiki/AWS-AutoScaling)
