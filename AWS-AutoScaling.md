@@ -1,9 +1,9 @@
 # How to configure and setup AWS autoscaling
 There is Load Balancer and Auto Scaling Group for every chain. Load Balancer contains target group(TG) with main instance. Then response to TG more then 1sec at 3 control points(3min), new instance will be created and added to auto scaling target group. It takes up to 10min.  Then response to TG less then 1sec at 3 control points(3min), new instance will be terminated from auto scaling TG. Every day new snapshot is created from main instance volume, new ami is created from new snapshot, then launch template is updated with new ami by lambda functions.  
 If you want to create such configuration, you should create role for lambda functions with necessary access.  
-
+```
             "Effect": "Allow",  
-            "Action": "ec2:Describe*",  
+            "Action": ["ec2:Describe*",  
                 "ec2:DeleteSnapshot",  
                 "ec2:ModifySnapshotAttribute",  
                 "ec2:CreateTags",  
@@ -16,11 +16,11 @@ If you want to create such configuration, you should create role for lambda func
                 "ec2:ResetSnapshotAttribute",  
                 "ec2:DescribeLaunchTemplateVersions",  
                 "ec2:CreateImage"  
-
+            ]
             "Effect": "Allow",  
             "Action": "logs:*",  
             "Resource": "arn:aws:logs:*:*:*"  
-
+```
 Then you have to do:  
 * From basic instance you create snapshot, then create ami from it. 
 * Configure Launch Template.
@@ -32,6 +32,7 @@ Then you have to do:
 * * Advanced details:
 * * * EBS-optimized instance: Enable
 * * * User data:  
+```bash
 #!/bin/bash  
 inst_id=$(curl -s http://169.254.169.254/latest/meta-data/instance-id |  cut -c-8)  
 ext_ip=$(curl -s http://169.254.169.254/latest/meta-data/public-ipv4)  
@@ -42,6 +43,7 @@ sleep 5
 systemctl restart poa-netstats.service  
 systemctl restart poa-parity.service  
 systemctl restart nginx.service  
+```
 * Create Load Balancer with TG
 * Create alarm from metrics "Target Response Time" in TG
 * Create Auto Scaling Group with specific configuration in addition to basic:  
