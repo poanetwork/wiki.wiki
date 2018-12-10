@@ -61,13 +61,13 @@ import boto3
 region = 'us-east-1'
 ###########
 ###tag key#
-id_key='auto_scaling'
+id_key = 'auto_scaling'
 ec = boto3.client('ec2',region)
 def lambda_handler(event, context):
 #################################################################
 ###creation snapshot from root volume with tag auto_scaling:sokol        
     ec.create_snapshot(
-        VolumeId= 'vol-13245679',
+        VolumeId = 'vol-13245679',
         TagSpecifications=[
             {   
                 'ResourceType': 'snapshot',
@@ -95,12 +95,12 @@ import datetime
 import time
 ##########
 ###tag key
-id_key='auto_scaling'
-id_value='sokol'
-region= 'us-east-1'
-Vol_Size= 128
-LaunchTemp_Id= 'lt-123456789'
-templ_version= '1'
+id_key = 'auto_scaling'
+id_value = 'sokol'
+region = 'us-east-1'
+Vol_Size = 128
+LaunchTemp_Id = 'lt-123456789'
+templ_version = '1'
 ec = boto3.client('ec2',region)
 def lambda_handler(event, context):
     now = datetime.datetime.today().strftime('%Y-%m-%d')
@@ -121,11 +121,11 @@ def lambda_handler(event, context):
     )
     for snap2 in snapshots_new['Snapshots']:
         image_name = datetime.datetime.today().strftime('%Y-%m-%d %H-%M')
-        snap2_d=(snap2['StartTime'].strftime('%Y-%m-%d'))
-        snap2_date= snap2_d[:10]
+        snap2_d = (snap2['StartTime'].strftime('%Y-%m-%d'))
+        snap2_date = snap2_d[:10]
         if snap2_date == now:
             new_ami = ec.register_image(
-                Architecture='x86_64',
+                Architecture = 'x86_64',
                 BlockDeviceMappings=[
                         {
                         'DeviceName': '/dev/sda1',
@@ -137,12 +137,12 @@ def lambda_handler(event, context):
                                 },
                         },
                 ],
-                Description= 'ami auto_scaling',
-                Name= image_name,
-                EnaSupport=True,
-                RootDeviceName= '/dev/sda1',
-                VirtualizationType= 'hvm',
-                #DryRun=True
+                Description = 'ami auto_scaling',
+                Name = image_name,
+                EnaSupport = True,
+                RootDeviceName = '/dev/sda1',
+                VirtualizationType = 'hvm',
+                #DryRun = True
             )
             print("new ami with name ",image_name,"was created")
         else:
@@ -150,7 +150,7 @@ def lambda_handler(event, context):
             
 #########################
 ###changing tags at image
-    ami_describe= ec.describe_images(
+    ami_describe = ec.describe_images(
         Filters=[
                     {
                   'Name':'name',
@@ -160,7 +160,7 @@ def lambda_handler(event, context):
 #        DryRun=True
     )
     for ami in ami_describe['Images']:
-        amitag= ec.create_tags(
+        amitag = ec.create_tags(
             Resources=[
                 ami['ImageId']
                 ],
@@ -186,7 +186,7 @@ def lambda_handler(event, context):
                     ]
             },
         ],
-#    DryRun=True
+#    DryRun = True
     )
     for ami_del in ami_describe_del['Images']:
         ami_d_del=(ami_del['CreationDate'])
@@ -213,24 +213,24 @@ def lambda_handler(event, context):
     #DryRun=True
     )
     for snap_del in snapshots_exist['Snapshots']:
-        snap_d_del=(snap_del['StartTime'].strftime('%Y-%m-%d'))
-        snap_del_date= snap_d_del[:10]
+        snap_d_del = (snap_del['StartTime'].strftime('%Y-%m-%d'))
+        snap_del_date = snap_d_del[:10]
         if snap_del_date != now:
-            ec.delete_snapshot(SnapshotId=snap_del['SnapshotId'])
+            ec.delete_snapshot(SnapshotId = snap_del['SnapshotId'])
             print("deletion snapshot %s" % snap_del['SnapshotId'])
         else:
             print("snapshot ",snap_del['SnapshotId'], "is last actual")
 #################################
 ###update template with new image
     for ami_up in ami_describe_del['Images']:
-        ami_d_up=(ami_up['CreationDate'])
-        ami_date_up= ami_d_up[:10]
+        ami_d_up = (ami_up['CreationDate'])
+        ami_date_up = ami_d_up[:10]
         if ami_date_up == now:
-            templ= ec.create_launch_template_version(
-        #       DryRun=True,
-                LaunchTemplateId= LaunchTemp_Id,
-                SourceVersion= templ_version,
-                LaunchTemplateData= {
+            templ = ec.create_launch_template_version(
+        #       DryRun = True,
+                LaunchTemplateId = LaunchTemp_Id,
+                SourceVersion = templ_version,
+                LaunchTemplateData = {
                 'ImageId': ami_up['ImageId']
                 },
             )
