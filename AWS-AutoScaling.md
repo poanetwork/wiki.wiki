@@ -48,7 +48,7 @@ If you want to create such configuration, you should create role for lambda func
 ```
 Then you have to do:  
 * From basic instance you create snapshot, then create ami from it. 
-* Configure Launch Template.
+* Go to AutoScaling groups > create auto scaling group > Select Launch Template.
 * * AMI ID: ami-12345678
 * * Instance type: r5.large
 * * Key pair name: mykey
@@ -70,7 +70,7 @@ systemctl restart poa-parity.service
 systemctl restart nginx.service  
 ```
 * Create Load Balancer with TG
-* Create alarm from metrics "Target Response Time" in TG
+* Create alarm (Monitoring tab in TG) from metrics "Target Response Time"
 * Create Auto Scaling Group with specific configuration in addition to basic:  
 * * Launch Template Version:Latest  
 * * Target Groups:TG  
