@@ -71,7 +71,7 @@ systemctl restart poa-parity.service
 systemctl restart nginx.service  
 ```
 * Create Load Balancer with TG
-* Create alarm (Monitoring tab in TG) from metrics "Target Response Time"
+* Create alarm (Monitoring tab in TG) from metrics "Target Response Time". In newly created alarm configure AutoScaling to increase and decrease number of instances properly.
 * Now create Auto Scaling Group using the Launch template created previously, with following additional configuration options:
 * * Launch Template Version:Latest  
 * * Target Groups:TG  
