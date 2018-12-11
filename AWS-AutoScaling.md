@@ -111,7 +111,7 @@ def lambda_handler(event, context):
     )
     print("snapshot for sokol was created")
 ```
-* * Create new ami, delete old ami, old snapshot, update template for chain sokol (substitute `region`, `id_value`, `LaunchTemp_Id`, `templ_version`, 
+* * Create new ami, delete old ami, old snapshot, update template for chain sokol (substitute `region`, `id_value`, `LaunchTemp_Id`, `templ_version`, `Vol_Size` (in GB)
 ```python
 ####################################
 ### creation ami                   #
