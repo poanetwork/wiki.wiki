@@ -54,6 +54,7 @@ Then you have to do:
 * * Key pair name: mykey
 * * Network type: VPC
 * * Security Groups: group_with_open_necessary_ports
+* * Add tag `name = ..._as_rpc` to give names to instances
 * * Advanced details:
 * * * EBS-optimized instance: Enable
 * * * User data:  
