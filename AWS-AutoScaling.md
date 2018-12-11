@@ -1,25 +1,52 @@
 # How to configure and setup AWS autoscaling
 There is Load Balancer and Auto Scaling Group for every chain. Load Balancer contains target group(TG) with main instance. Then response to TG more then 1sec at 3 control points(3min), new instance will be created and added to auto scaling target group. It takes up to 10min.  Then response to TG less then 1sec at 3 control points(3min), new instance will be terminated from auto scaling TG. Every day new snapshot is created from main instance volume, new ami is created from new snapshot, then launch template is updated with new ami by lambda functions.  
-If you want to create such configuration, you should create role for lambda functions with necessary access.  
-```
-            "Effect": "Allow",  
-            "Action": ["ec2:Describe*",  
-                "ec2:DeleteSnapshot",  
-                "ec2:ModifySnapshotAttribute",  
-                "ec2:CreateTags",  
-                "ec2:CreateSnapshot",  
-                "ec2:CreateLaunchTemplateVersion",  
-                "ec2:ResetImageAttribute",  
-                "ec2:DeregisterImage",  
-                "ec2:GetLaunchTemplateData",  
-                "ec2:RegisterImage",  
-                "ec2:ResetSnapshotAttribute",  
-                "ec2:DescribeLaunchTemplateVersions",  
-                "ec2:CreateImage"  
-            ]
-            "Effect": "Allow",  
-            "Action": "logs:*",  
-            "Resource": "arn:aws:logs:*:*:*"  
+If you want to create such configuration, you should create role for lambda functions with necessary access. Example: 
+```json
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "VisualEditor0",
+            "Effect": "Allow",
+            "Action": "ec2:Describe*",
+            "Resource": "*",
+            "Condition": {
+                "StringEquals": {
+                    "ec2:Region": "us-east-1"
+                }
+            }
+        },
+        {
+            "Sid": "VisualEditor1",
+            "Effect": "Allow",
+            "Action": [
+                "ec2:DeleteSnapshot",
+                "ec2:ModifySnapshotAttribute",
+                "ec2:CreateTags",
+                "ec2:CreateSnapshot",
+                "ec2:CreateLaunchTemplateVersion",
+                "ec2:ResetImageAttribute",
+                "ec2:DeregisterImage",
+                "ec2:GetLaunchTemplateData",
+                "ec2:RegisterImage",
+                "ec2:ResetSnapshotAttribute",
+                "ec2:DescribeLaunchTemplateVersions",
+                "ec2:CreateImage"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "StringEquals": {
+                    "ec2:Region": "us-east-1"
+                }
+            }
+        },
+        {
+            "Sid": "VisualEditor3",
+            "Effect": "Allow",
+            "Action": "logs:*",
+            "Resource": "arn:aws:logs:*:*:*"
+        }
+    ]
+}
 ```
 Then you have to do:  
 * From basic instance you create snapshot, then create ami from it. 
