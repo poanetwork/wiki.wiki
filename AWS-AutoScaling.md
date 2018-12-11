@@ -71,7 +71,7 @@ systemctl restart nginx.service
 ```
 * Create Load Balancer with TG
 * Create alarm (Monitoring tab in TG) from metrics "Target Response Time"
-* Create Auto Scaling Group with specific configuration in addition to basic:  
+* Now create Auto Scaling Group using the Launch template created previously, with following additional configuration options:
 * * Launch Template Version:Latest  
 * * Target Groups:TG  
 * * Termination Policies:NewestInstance  
