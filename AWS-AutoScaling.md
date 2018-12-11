@@ -61,9 +61,9 @@ Then you have to do:
 #!/bin/bash  
 inst_id=$(curl -s http://169.254.169.254/latest/meta-data/instance-id |  cut -c-8)  
 ext_ip=$(curl -s http://169.254.169.254/latest/meta-data/public-ipv4)  
-sed -i 's/nat="extip:.\*/nat="extip:'$ext_ip'"/g' /home/bootnode/node.toml  
-sed -i 's/"INSTANCE_NAME"    : "Bootnode-ASG-.\*/"INSTANCE_NAME"    : "Bootnode-ASG-'$inst_id'",/g' /home/bootnode/eth-net-intelligence-api/app.json  
-rm -fr /home/bootnode/logs/\* /home/bootnode/parity_data/network/key  
+sed -i 's/nat="extip:.*/nat="extip:'$ext_ip'"/g' /home/bootnode/node.toml  
+sed -i 's/"INSTANCE_NAME"    : "Bootnode-ASG-.*/"INSTANCE_NAME"    : "Bootnode-ASG-'$inst_id'",/g' /home/bootnode/eth-net-intelligence-api/app.json  
+rm -fr /home/bootnode/logs/* /home/bootnode/parity_data/network/key  
 sleep 5  
 systemctl restart poa-netstats.service  
 systemctl restart poa-parity.service  
