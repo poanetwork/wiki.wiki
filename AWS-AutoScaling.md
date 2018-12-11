@@ -1,7 +1,8 @@
 # How to configure and setup AWS autoscaling
 There is Load Balancer and Auto Scaling Group for every chain. Load Balancer contains target group(TG) with main instance. Then response to TG more then 1sec at 3 control points(3min), new instance will be created and added to auto scaling target group. It takes up to 10min.  Then response to TG less then 1sec at 3 control points(3min), new instance will be terminated from auto scaling TG. Every day new snapshot is created from main instance volume, new ami is created from new snapshot, then launch template is updated with new ami by lambda functions.  
-If you want to create such configuration, you should create role for lambda functions with necessary access. Example: 
+If you want to create such configuration, you should create role for lambda functions with necessary access. Example for `us-east-1` region: 
 ```json
+{
     "Version": "2012-10-17",
     "Statement": [
         {
