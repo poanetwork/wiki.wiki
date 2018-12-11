@@ -5,7 +5,6 @@ If you want to create such configuration, you should create role for lambda func
     "Version": "2012-10-17",
     "Statement": [
         {
-            "Sid": "VisualEditor0",
             "Effect": "Allow",
             "Action": "ec2:Describe*",
             "Resource": "*",
@@ -16,7 +15,6 @@ If you want to create such configuration, you should create role for lambda func
             }
         },
         {
-            "Sid": "VisualEditor1",
             "Effect": "Allow",
             "Action": [
                 "ec2:DeleteSnapshot",
@@ -40,7 +38,6 @@ If you want to create such configuration, you should create role for lambda func
             }
         },
         {
-            "Sid": "VisualEditor3",
             "Effect": "Allow",
             "Action": "logs:*",
             "Resource": "arn:aws:logs:*:*:*"
