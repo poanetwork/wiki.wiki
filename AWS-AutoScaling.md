@@ -80,7 +80,7 @@ systemctl restart nginx.service
 * * * Simple scaling add number of instances using alarm  
 * * * Simple scaling remove number of instances using alarm  
 * Create lambda functions  
-* * Create snapshot from basic volume (substitute `region` and `VolumeId`):
+* * Create snapshot from basic volume (substitute `region` and `VolumeId`), Set script execution timeout to 15 seconds.:
 ```python
 ################################################
 #creation new snapshot with tag auto_scaling:id#
@@ -112,6 +112,7 @@ def lambda_handler(event, context):
     print("snapshot for sokol was created")
 ```
 * * Create new ami, delete old ami, old snapshot, update template for chain sokol (substitute `region`, `id_value`, `LaunchTemp_Id`, `templ_version`, `Vol_Size` (in GB)). Set script execution timeout to 15 seconds.
+This function should be run at least 1 hour after the first one.
 ```python
 ####################################
 ### creation ami                   #
