@@ -22,3 +22,6 @@
 ### Cryptography
 * [threshold-crypto Audit](Threshold-Crypto-Audit) 
     * By Jean-Philippe Aumasson 
+### HBBFT Audit
+* [HBBFT Audit Report](https://github.com/poanetwork/wiki/blob/master/assets/pdf/hbbft-audit-report.pdf) 
+    * By Jean-Philippe Aumasson 
