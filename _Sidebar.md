@@ -28,6 +28,8 @@
     * Core
         * [2018-01-29](HFs-Core-2018-01-29)
         * [2018-10-22](HFs-Core-2018-10-22)
+    * xDai
+        * [2019-01-11](HFs-xDai-2019-01-11)
 * POA
     * [About POA](What-is-POA) 
     * [White Paper](POA-Network-Whitepaper)
