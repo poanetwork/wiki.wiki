@@ -376,16 +376,21 @@ ansible-playbook -i hosts site.yml
 ### DApp - Keys generation  
 https://github.com/poanetwork/poa-dapps-keys-generation/tree/core
 
-1. in `src/getWeb3.js` change number to `NetworkID`
-    `switch (netId) {`
+1. in `src/utils/constants.js` add `NetworkID` to the `constants.NETWORKS` object. For example, `NetworkID` = 777, then 
+```
+'777': {
+    NAME: 'My POA Network',
+    BRANCH: 'core',
+    TESTNET: false
+  }
+```
 
-2. in `src/keysManager.js` change `KEYS_MANAGER_ADDRESS` to the one you obtained when deploying other contracts of consensus
+2. in `src/utils/keysManager.js` change `KEYS_MANAGER_ADDRESS` to the one you obtained when deploying other contracts of consensus
 
 ### DApp - Validators
 https://github.com/poanetwork/poa-dapps-validators/tree/core
 
-1. in `src/getWeb3.js` change number to `NetworkID`
-    `switch (netId) {`
+1. in `src/utils/constants.js` add `NetworkID` to the `constants.NETWORKS` object in the same manner, as you have done it for the previous dapp.
 
 2. in `src/contracts/addresses.js` uncomment `const local = {` constant and change addresses of corresponding contracts to those, you obtained when deploying other contracts of consensus
 
@@ -394,16 +399,11 @@ https://github.com/poanetwork/poa-dapps-validators/tree/core
 ### DApp - Voting
 https://github.com/poanetwork/poa-dapps-voting/tree/core
 
-1. in `src/getWeb3.js` change number to `NetworkID`
-    `switch (netId) {`
+1. in `src/utils/constants.js` add `NetworkID` to the `constants.NETWORKS` object in the same manner, as you have done it for the previous dapp.
 
 2. in `src/contracts/addresses.js` uncomment `const local = {` constant and change addresses of corresponding contracts to those, you obtained when deploying other contracts of consensus
 
-3. in `switch (netId) {` add your networkID with returning `local` constant:
-```
-case 'your_network_ID':
-            return local
-```
+3. Replace `ADDRESSES = contracts` with `ADDRESSES = local`.
 
 ### Repository with scripts for `moc` node
 https://github.com/poanetwork/poa-scripts-moc/tree/master
