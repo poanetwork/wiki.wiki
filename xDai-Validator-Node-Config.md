@@ -13,6 +13,8 @@
 MacOS/Linux-based.
 
 ### SSH Keys
+If you know what ssh keys are and how to generate a keypair for xDai validator, skip this section.
+
 1. Check if you already have a keypair:
 ```bash
 ls -la ~/.ssh
@@ -105,7 +107,7 @@ In `nano`, to save file and exit, use <kbd>CTRL+X</kbd> and then <kbd>Y</kbd>
 ```bash
 nano hosts
 ```
-with the following content (replace 192.0.2.1 with your node's ip address is 192.0.2.1):
+with the following content (replace 192.0.2.1 with your node's actual ip address):
 ```ini
 [validator]
 192.0.2.1
@@ -114,10 +116,11 @@ with the following content (replace 192.0.2.1 with your node's ip address is 192
 192.0.2.1
 ```
 
-2. run ansible playbook, replace the `--key-file` path with your desired SSH key
+2. run ansible playbook, replace path of `--key-file` argument with your desired SSH key
 ```bash
-ansible-playbook -i hosts validator.yml -K --key-file "~/.ssh/id_poa-core"
+ansible-playbook -i hosts validator.yml -K --key-file "~/.ssh/id_rsa"
 ```
-The process should complete successfully.
+The process should complete successfully. During installation you may be asked to provide sudo password for the user _on remote host_.
 
-3. open `NETSTATS_SERVER` url in the browser and check that the node named `NODE_FULLNAME` appeared in the list
+3. open https://dai-netstat.poa.network and check that your node appears on the list and has >0 peers.
+
