@@ -4,6 +4,7 @@ Log into your Cloud Dashboard and deploy a new node with the following minimal s
   * CPU: minimum 2 cores
   * RAM: minimum 4GB
   * Disk: SSD
+  * Open network ports: SSH port (default 22 TCP), 30303 UDP. For security purposes, close other ports
 
 If prompted to create new user during deployment - do so and skip the section about adding new user below. This guide will be using `ubuntu` as the username, use the default or replace with your `sudo`-user username.
 

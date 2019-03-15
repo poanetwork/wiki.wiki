@@ -35,4 +35,49 @@ aws ec2 describe-key-pairs
 ```
 you should see your keypair name in the list.
 
-## TODO - Add description of aws playbook
+8. choose available aws VPC and Subnet. Run this command to list subnets
+```
+aws ec2 describe-subnets
+```
+select any subnet with `"State": "available"` and non-zero `AvailableIpAddressCount`. You need to note `SubnetId` and `VpcId` of this subnet for later use.
+
+9. clone repository with ansible playbooks and checkout branch corresponding to xDai:
+```bash
+git clone https://github.com/poanetwork/deployment-playbooks.git
+cd deployment-playbooks
+git checkout dai
+```
+
+10. go to `aws` folder
+```bash
+cd aws
+```
+
+11. create configuration file
+```bash
+cp group_vars/all.yml.example group_vars/all.yml
+```
+
+12. edit this file in your favourite text editor (e.g. `nano`)
+```bash
+nano group_vars/all.yml
+```
+and provide the following configuration parameters
+```yaml
+access_key: "your aws access key"
+secret_key: "your aws secret key"
+
+awskeypair_name: "aws keypair name"
+region: "us-east-1" # you can choose a different region
+vpc_id: "your VpcId"
+vpc_subnet_id: "your SubnetId"
+```
+leave other parameters unchanged
+
+13. run the playbook
+```bash
+ansible-playbook site.yml
+```
+the process should complete without errors
+
+14. open aws console, go to ec2 instances and check that new instance is created, note it's IP address for later use in node configuration.
