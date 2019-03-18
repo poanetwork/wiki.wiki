@@ -1,4 +1,4 @@
-## Install aws cli on control machine
+## Install aws cli and ansible modules on control machine
 1. check if you have aws cli installed
 ```bash
 aws --version
@@ -10,6 +10,12 @@ pip install awscli --upgrade --user
 Mac systems with homebrew installed:
 ```bash
 brew install awscli
+```
+
+2. Also, use `pip` to install the following python packages required by ansible:
+```bash
+sudo pip install boto
+sudo pip install boto3
 ```
 
 ## Configuring AWS account

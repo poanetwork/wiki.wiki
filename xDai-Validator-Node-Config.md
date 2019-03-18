@@ -13,7 +13,7 @@
 MacOS/Linux-based.
 
 ### SSH Keys
-If you know what ssh keys are and how to generate a keypair for xDai validator, skip this section.
+If you know what ssh keys are, skip this section.
 
 1. Check if you already have a keypair:
 ```bash
@@ -44,15 +44,9 @@ if not - follow [this guide](http://docs.ansible.com/ansible/latest/intro_instal
 sudo pip install ansible
 ```
 
-2. Also, use `pip` to install the following python packages required by ansible:
-```bash
-sudo pip install boto
-sudo pip install boto3
-```
-
 ### Git
 Check that you have git installed
-```
+```bash
 git --version
 ```
 if not - install it following instructions [here](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
