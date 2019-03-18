@@ -1,6 +1,6 @@
 ## Node requirements
 Log into your Cloud Dashboard and deploy a new node with the following minimal system requirements:
-  * OS: Ubuntu Linux 16.04 LTS with root access over ssh
+  * OS: Ubuntu Linux 16.04 LTS with root or sudo-user access over ssh
   * CPU: minimum 2 cores
   * RAM: minimum 4GB
   * Disk: SSD
