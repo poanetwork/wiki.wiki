@@ -1,5 +1,5 @@
 #### Install Nifty Wallet extension for Google Chrome
-Install the Nifty Wallet extension from its github page [Google Chrome Store](https://github.com/poanetwork/nifty-wallet)
+Install the Nifty Wallet extension from its [github page](https://github.com/poanetwork/nifty-wallet)
 
 _Note that this plugin is currently available only for Google Chrome v59.0.3071.115 or later._
 
