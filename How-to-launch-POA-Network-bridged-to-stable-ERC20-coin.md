@@ -10,8 +10,9 @@
 
    Use the following terraform options to install latest parity binary.
    ```yaml
-   PARITY_BIN_LOC: "https://releases.parity.io/v2.1.3/x86_64-unknown-linux-gnu/parity"
-   PARITY_BIN_SHA256: "47b41e65e2b2622ddebc57a5742f024076d996e5578eef44c6454e8b59b8689a"
+   PARITY_BIN_LOC: "https://releases.parity.io/ethereum/stable/x86_64-unknown-linux-gnu/parity"
+   #you may find PARITY_BIN_SHA256 here https://releases.parity.io/ethereum/stable/x86_64-unknown-linux-gnu/parity.sha256
+   PARITY_BIN_SHA256: "123456789qwerty"
    ```
 
     After infrastructure is deployed, stop parity on all of the nodes and remove existing data directory, because you will have to make a different ceremony: `rm -rf parity_data/{cache,chains}`.
@@ -66,22 +67,24 @@
 1. Make a `spec.json` like this: https://raw.githubusercontent.com/poanetwork/wiki/master/assets/configs/spec.json.
 
     The important parameters are:
+    - `name` must be `{{ network_name }}`
     - `engine.authorityRound.params.blockReward` must be `0x0`
     - `engine.authorityRound.params.validators.multi.0.list` must contain the `Master of Ceremony` address
-    - `params.networkID` must be ID of your network
+    - `params.networkID` must be unique ID of your network
     - `genesis.gasLimit` - change it if needed
 
-2. `node.toml` for Parity node should be as follows: https://raw.githubusercontent.com/poanetwork/wiki/master/assets/configs/node.toml
+2. Replace `node.toml` file on **MoC** and **each validators node** with the following: https://raw.githubusercontent.com/poanetwork/wiki/master/assets/configs/node.toml
 
-    **Note**: this toml is only for a validator's node (including the `Master of Ceremony` node).
+    Adjust `node.toml`. Configure following variables:
 
     - `parity.chain` must be a path to spec.json
-    - `account.unlock` must contain the `Master of Ceremony` address
+    - `account.unlock` must contain the `Master of Ceremony` address. 
+       You can either generate it or use MoC of the network deployed by `deployment-terraform` scripts.
     - `mining.min_gas_price` is a min gas price in Wei
     - `mining.engine_signer` must contain the `Master of Ceremony` address
     - `mining.gas_floor_target` is a max block size in gas
     
-3. Launch the `Master of Ceremony` node.
+3. Launch the `Master of Ceremony` node (sudo service poa-parity restart).
 
 4. Deploy `Registrar` and `Certifier` contracts.
 
@@ -136,12 +139,13 @@
           },
           ...
         ```
-    - Restart Parity.
+    - Restart Parity at MOC and Bootnode.
     
 9. On this step validators and owners are generating keys for the bridge.
-**Note**: it is important that `deployment account` for bridge and all `validator`s accounts have some coins on the foreign side of the network. Coins are required to deploy bridge contracts, initialize it, and then validators use coin to pay for txs on the foreign side. 
+  - Generally, you will need at least 8 wallets for further deployment: `DEPLOYMENT_ACCOUNT`,`FOREIGN_ADMIN_BRIDGE`,`FOREIGN_ADMIN_VALIDATOR`,`FOREIGN_OWNER`,`HOME_ADMIN_BRIDGE`,`HOME_ADMIN_VALIDATOR`,`HOME_OWNER`,`VALIDATOR`. You can generate it via MEW. Make sure to save JSON keystore file, private key and password. **Warning: This data cannot be recovered, so keep it safely.**
+**Note**: it is important that `DEPLOYMENT_ACCOUNT` for bridge and all `VALIDATOR`s accounts have some coins on the foreign side of the network. Coins are required to deploy bridge contracts, initialize it, and then validators use coin to pay for txs on the foreign side. 
 
-10. `Master of Ceremony` adds the addresses of bridge validators (`VALIDATORS`), the address of bridge deployment account (`DEPLOYMENT_ACCOUNT`), and HomeOwner's address into `Certifier` contract - call its `certify` method. [How to do that with MEW](#how-to-call-contracts-method-with-myetherwallet).
+10. `Master of Ceremony` adds the addresses of bridge validators (`VALIDATOR`), the address of bridge deployment account (`DEPLOYMENT_ACCOUNT`), and HomeOwner's address into `Certifier` contract - call its `certify` method. [How to do that with MEW](#how-to-call-contracts-method-with-myetherwallet).
 
 11. Deploy bridge contracts:
 
@@ -155,37 +159,41 @@
     - Create `deploy/.env` file:
 
         ```
-        BRIDGE_MODE=ERC_TO_NATIVE
-        DEPLOYMENT_ACCOUNT_PRIVATE_KEY=91..fc
-        DEPLOYMENT_GAS_LIMIT=4000000
-        HOME_DEPLOYMENT_GAS_PRICE=0
-        FOREIGN_DEPLOYMENT_GAS_PRICE=15000000000
-        GET_RECEIPT_INTERVAL_IN_MILLISECONDS=3000
+         BRIDGE_MODE=ERC_TO_NATIVE
+         DEPLOYMENT_ACCOUNT_PRIVATE_KEY=<DEPLOYMENT_ACCOUNT_PRIVATE_KEY>
+         DEPLOYMENT_GAS_LIMIT=4000000
+         HOME_DEPLOYMENT_GAS_PRICE=0
+         FOREIGN_DEPLOYMENT_GAS_PRICE=15000000000
+         GET_RECEIPT_INTERVAL_IN_MILLISECONDS=3000
+         
+         HOME_RPC_URL=https://<url.to.homenet>
+         HOME_OWNER_MULTISIG=<HOME_OWNER>
+         HOME_UPGRADEABLE_ADMIN_VALIDATORS=<HOME_OWNER_ADMIN_VALIDATOR>
+         HOME_UPGRADEABLE_ADMIN_BRIDGE=<HOME_OWNER_ADMIN_BRIDGE>
+         HOME_DAILY_LIMIT=1000000000000000000000000
+         HOME_MAX_AMOUNT_PER_TX=100000000000000000000000
+         HOME_MIN_AMOUNT_PER_TX=5000000000000000
+         HOME_REQUIRED_BLOCK_CONFIRMATIONS=1
+         HOME_GAS_PRICE=0
+         
+         FOREIGN_RPC_URL=https://<url.to.foreignnet>
+         FOREIGN_OWNER_MULTISIG=<FOREIGN_OWNER>
+         FOREIGN_UPGRADEABLE_ADMIN_VALIDATORS=<FOREIGN_OWNER_ADMIN_VALIDATOR>
+         FOREIGN_UPGRADEABLE_ADMIN_BRIDGE=<FOREIGN_OWNER_ADMIN_BRIDGE>
+         FOREIGN_DAILY_LIMIT=1000000000000000000000000
+         FOREIGN_MAX_AMOUNT_PER_TX=100000000000000000000000
+         FOREIGN_MIN_AMOUNT_PER_TX=0
+         FOREIGN_REQUIRED_BLOCK_CONFIRMATIONS=8
+         FOREIGN_GAS_PRICE=18000000000
+         
+         ERC20_TOKEN_ADDRESS=<ADDRESS OF ERC20 TOKEN> 
+         
+         REQUIRED_NUMBER_OF_VALIDATORS=1
+         VALIDATORS=<address of validator>
+         ```
 
-        HOME_RPC_URL=https://<public.rpc.url>
-        HOME_OWNER_MULTISIG=<address of account which will be able to manage the bridge on Home>
-        HOME_UPGRADEABLE_ADMIN_VALIDATORS=<address of account which will be able to manage the bridge on Home>
-        HOME_UPGRADEABLE_ADMIN_BRIDGE=<address of account which will be able to manage the bridge on Home>
-        HOME_DAILY_LIMIT=1000000000000000000000000
-        HOME_MAX_AMOUNT_PER_TX=100000000000000000000000
-        HOME_MIN_AMOUNT_PER_TX=5000000000000000
-        HOME_REQUIRED_BLOCK_CONFIRMATIONS=1
-        HOME_GAS_PRICE=0
+         **Make sure to replace all variables templated with tags (<>) with actual values.** Here is the address of DAI Stablecoin (`ERC20_TOKEN_ADDRESS`) (https://etherscan.io/token/0x89d24a6b4ccb1b6faa2625fe562bdd9a23260359)
 
-        FOREIGN_RPC_URL=https://<url.to.mainnet>
-        FOREIGN_OWNER_MULTISIG=<address of account which will be able to manage the bridge on Foreign>
-        FOREIGN_UPGRADEABLE_ADMIN_VALIDATORS=<address of account which will be able to manage the bridge on Foreign>
-        FOREIGN_UPGRADEABLE_ADMIN_BRIDGE=<address of account which will be able to manage the bridge on Foreign>
-        FOREIGN_DAILY_LIMIT=0
-        FOREIGN_MAX_AMOUNT_PER_TX=0
-        FOREIGN_MIN_AMOUNT_PER_TX=0
-        FOREIGN_REQUIRED_BLOCK_CONFIRMATIONS=8
-        FOREIGN_GAS_PRICE=18000000000
-        # Here is the address of DAI Stablecoin (https://etherscan.io/token/0x89d24a6b4ccb1b6faa2625fe562bdd9a23260359)
-        ERC20_TOKEN_ADDRESS=0x89d24a6b4ccb1b6faa2625fe562bdd9a23260359
-
-        REQUIRED_NUMBER_OF_VALIDATORS=1
-        VALIDATORS=<address of validator>
         ```
 
     - Deploy contracts:
@@ -225,8 +233,17 @@
            },
         ```
 
-    - Edit `contracts/RewardByBlock.sol`: set `blockRewardAmount` and `emissionFundsAmount` constants to `0`, set `bridgesAllowedLength` constant to `1`, set the address of bridge contract in `bridgesAllowed()` function:
+     - Edit `contracts/RewardByBlock.sol`: 
 
+         - set `blockRewardAmount` to `0`;
+
+         - set `emissionFundsAmount` to `0`;
+
+         - set `bridgesAllowedLength` to `1`; 
+
+         - set the address of bridge contract in `bridgesAllowed()` function - use `homeBridge` address from step 12 (file `bridgeDeploymentResults.json` at `poa-bridge-contracts` folder).
+
+             Example:
         ```solidity
         // These values must be changed before deploy
         uint256 public constant blockRewardAmount = 0 ether; 
@@ -298,7 +315,7 @@
 
 14. Update `spec.json` to add the addresses of `PoaNetworkConsensus` and `RewardByBlock` contracts (making hard fork).
 
-    - Add a number of hard fork's transition block and the address of `PoaNetworkConsensus` contract to `engine.authorityRound.params.validators.multi` section:
+    - Add a number of hard fork's transition block and the address of `PoaNetworkConsensus` contract to `engine.authorityRound.params.validators.multi` section, add `blockRewardContractAddress` and `blockRewardContractTransition` params to `engine.authorityRound.params` section::
 
         **Note:** Change `1234` to your number of the future block.
 
@@ -314,27 +331,18 @@
               "safeContract": "0xPOA_NETWORK_CONSENSUS_ADDRESS"
             }
           }
-        }
-        ```
-
-    - Also add `blockRewardContractAddress` and `blockRewardContractTransition` params to `engine.authorityRound.params` section:
-
-        **Note:** Change `1243` to your number of the future block.
-
-        ```json
-        "validators": {
-          ...
         },
-        "blockRewardContractAddress": "0xBLOCK_REWARD_ADDRESS",
-        "blockRewardContractTransition": 1243
+         "blockRewardContractAddress": "0xBLOCK_REWARD_ADDRESS",
+         "blockRewardContractTransition": 1243
         ```
-15. Restart Parity and wait until hard fork's block number is reached and `RewardByBlock` is activated.
 
-16. Now, the current `spec.json` can be used on other network nodes (bootnode, explorer). Also update `spec.json` on the rpc bootnode launched earlier and reboot it.
+15. Restart Parity on moc and wait until hard fork's block number is reached and `RewardByBlock` is activated.
+
+16. Replace the updated  `spec.json` on all the other network nodes (bootnode, explorer, validators). Also update `spec.json` on the rpc bootnode launched earlier and reboot it.
 
 17. On the node of `Master of Ceremony` create `three` initial keys for network's validators using the scripts from https://github.com/poanetwork/poa-scripts-moc/tree/core:
 
-    - Change an address and ABI of `KeysManager` contract inside the root `config.json` file.
+     - Change an address (poa-network-consensus-contracts/contracts.json `KEYS_MANAGER_ADDRESS`) and abi [] section (poa-network-consensus-contracts/build/contracts/KeysManager.json) of `KeysManager` contract inside the root `config.json` file.
 
     - Set `gasPrice` to `0` in `generateInitialKey/utils/addInitialKey.js`:
 
@@ -382,9 +390,7 @@
 
         ```bash
         $ cd generateInitialKey
-        $ node index
-        $ node index
-        $ node index
+        $ node index #Repeat as many times as needed. Each run will generate a new key
         ```
 
         The generated keys (json keystores and their passwords) will be saved into `output` directory.
@@ -395,9 +401,13 @@
 
 19. Swap each initial key to mining+voting+payout.
 
-    This step can be performed by launching `Ceremony DApp` with or without forking of `poanetwork/poa-chain-spec` repo. To use `Ceremony DApp` with your fork of `poa-chain-spec` see [`How to use DApps for governance in your PoA network`](#how-to-use-dapps-for-governance-in-your-poa-network) section instead.
+     This step can be performed by launching `Ceremony DApp` with or without forking of `poanetwork/poa-chain-spec` repo. 
 
-    - Clone `Ceremony DApp` repo:
+     1. To use `Ceremony DApp` with your fork of `poa-chain-spec` see [`How to use DApps for governance in your PoA network`](#how-to-use-dapps-for-governance-in-your-poa-network) section instead.
+
+     2. To proceed without forking do the following: 
+
+     - Clone `Ceremony DApp` repo:
 
         ```bash
         $ git clone https://github.com/poanetwork/poa-dapps-keys-generation
@@ -490,6 +500,7 @@
         ```bash
         $ RPC_ENDPOINT=https://<rpc.endpoint> node index.js 0xKEYS_MANAGER_ADDRESS
         ```
+         **Note:** Replace `https://<rpc.endpoint>` with address of your bootnode with externally enabled RPC (When running from `MoC` node you can skip entering `RPC_ENDPOINT` variable) and `0xKEYS_MANAGER_ADDRESS` with keys manager address (you can get it at `contracts.json` file at `poa-network-consensus-contracts` folder)
         The primary keys (mining+voting+payout) will be saved into `production-keys` subdirectory grouped by initial key:
 
         ```
@@ -507,7 +518,11 @@
         ...
         ```
 
-20. Save generated mining keys to `parity_data/keys/$NetworkName/`, change the password in `node.pwd`, and change the address in `node.toml` (use the mining key in `unlock = […]` and `engine_signer = "..."` lines).
+20. Distribute generated mining keys to validator nodes. 
+
+     - Place `0x<address>.json`  file at `parity_data/keys/$NetworkName/`;
+     - Change the key in `node.pwd` (use mining key `0x<address>.key` file); 
+     - Change the address in `node.toml` (replace `unlock = […]` and `engine_signer = "..."` lines with mining key address).
 
 21. Configure `poa-scripts-validator` directory on each validator node:
 
@@ -524,7 +539,7 @@
         var gasPrice = web3.utils.toWei(big('0'), 'gwei');
         ```
 
-22. Start network validators' nodes.
+22. Change validators `INSTANCE_NAME` in  /home/validator/eth-net-intelligence-api/app.json if necessary. Start network validators' nodes.
 
 23. Remove initial keys, deployment account's address, and HomeOwner's address from `Certifier` contract calling its `revoke` method. [How to call contract's method with MEW](#how-to-call-contracts-method-with-myetherwallet).
 
@@ -565,7 +580,6 @@ REACT_APP_FOREIGN_GAS_PRICE_SPEED_TYPE=standard
 REACT_APP_FOREIGN_GAS_PRICE_FALLBACK=18000000000
 REACT_APP_FOREIGN_GAS_PRICE_UPDATE_INTERVAL=900000
 ```
-
 
 ## How to use DApps for governance in your PoA network
 
