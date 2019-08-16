@@ -73,7 +73,7 @@
     - `params.networkID` must be unique ID of your network
     - `genesis.gasLimit` - change it if needed
 
-2. Replace `node.toml` file on **MoC** and **each validators node** with the following: https://raw.githubusercontent.com/poanetwork/wiki/master/assets/configs/node.toml
+2. Check`node.toml` file on **MoC** with the following settings: 
 
     Adjust `node.toml`. Configure following variables:
 
@@ -83,7 +83,10 @@
     - `mining.min_gas_price` is a min gas price in Wei
     - `mining.engine_signer` must contain the `Master of Ceremony` address
     - `mining.gas_floor_target` is a max block size in gas
-    
+
+    You may stop parity at all validators. 
+
+    Original node.toml https://raw.githubusercontent.com/poanetwork/wiki/master/assets/configs/node.toml
 3. Launch the `Master of Ceremony` node (sudo service poa-parity restart).
 
 4. Deploy `Registrar` and `Certifier` contracts.
@@ -116,14 +119,16 @@
         $ node_modules/.bin/truffle migrate --reset --network development
         ```
 
-5. Launch a bootnode with externally enabled RPC and with the same `spec.json` described above.
+5. Launch a bootnode(start parity on it) with externally enabled RPC and with the same `spec.json` described above.
 
-6. Temporary set zero fee in `Registrar` contract for registering addresses.
+6. Temporary set zero fee in `Registry` contract for registering addresses at rpc bootnode.
+    - Addresses of `Certifier` and `Registry` you can get as an output of step 4. Also you can go to the cloned `name-registry` directory and execute the following command:
+   `grep -Rn \"address\": build/contracts/{SimpleCertifier.json,SimpleRegistry.json}`
     - Call `Registrar.setFee(0)` using MoC key. [How to do that with MEW](#how-to-call-contracts-method-with-myetherwallet).
 
 7. Add an address of `Certifier` contract to `Registrar`:
     - `Master of Ceremony` should firstly call `reserve` method with `_name = 0x6d3815e6a4f3c7fcec92b83d73dda2754a69c601f07723ec5a2274bd6e81e155` (`== keccak256("service_transaction_checker")`).
-    - Then call `setAddress` method with `_name = 0x6d3815e6a4f3c7fcec92b83d73dda2754a69c601f07723ec5a2274bd6e81e155`, `_key = "A"`, `_value = 0xCERTIFIER_ADDRESS`.
+    - Then call `setAddress` method with `_name = 0x6d3815e6a4f3c7fcec92b83d73dda2754a69c601f07723ec5a2274bd6e81e155`, `_key = "A"`   ( **A** without quotes), `_value = 0xCERTIFIER_ADDRESS`.
     
 8. Update `spec.json`:
     - Include an address of `Registrar` contract into `params` section of `spec.json`:
@@ -145,15 +150,15 @@
   - Generally, you will need at least 8 wallets for further deployment: `DEPLOYMENT_ACCOUNT`,`FOREIGN_ADMIN_BRIDGE`,`FOREIGN_ADMIN_VALIDATOR`,`FOREIGN_OWNER`,`HOME_ADMIN_BRIDGE`,`HOME_ADMIN_VALIDATOR`,`HOME_OWNER`,`VALIDATOR`. You can generate it via MEW. Make sure to save JSON keystore file, private key and password. **Warning: This data cannot be recovered, so keep it safely.**
 **Note**: it is important that `DEPLOYMENT_ACCOUNT` for bridge and all `VALIDATOR`s accounts have some coins on the foreign side of the network. Coins are required to deploy bridge contracts, initialize it, and then validators use coin to pay for txs on the foreign side. 
 
-10. `Master of Ceremony` adds the addresses of bridge validators (`VALIDATOR`), the address of bridge deployment account (`DEPLOYMENT_ACCOUNT`), and HomeOwner's address into `Certifier` contract - call its `certify` method. [How to do that with MEW](#how-to-call-contracts-method-with-myetherwallet).
+10. `Master of Ceremony` adds the addresses of bridge validators (`VALIDATOR`), the address of bridge deployment account (`DEPLOYMENT_ACCOUNT`), and (`HOME_OWNER`) address into `Certifier` contract - call its `certify` method. [How to do that with MEW](#how-to-call-contracts-method-with-myetherwallet).
 
 11. Deploy bridge contracts:
 
     - Clone the repo:
     
         ```bash
-        $ git clone -b develop https://github.com/poanetwork/poa-bridge-contracts.git
-        $ cd poa-bridge-contracts
+        git clone -b develop https://github.com/poanetwork/poa-bridge-contracts.git
+        cd poa-bridge-contracts
         ```
 
     - Create `deploy/.env` file:
@@ -161,59 +166,79 @@
         ```
          BRIDGE_MODE=ERC_TO_NATIVE
          DEPLOYMENT_ACCOUNT_PRIVATE_KEY=<DEPLOYMENT_ACCOUNT_PRIVATE_KEY>
-         DEPLOYMENT_GAS_LIMIT=4000000
+         DEPLOYMENT_GAS_LIMIT=5000000
          HOME_DEPLOYMENT_GAS_PRICE=0
-         FOREIGN_DEPLOYMENT_GAS_PRICE=15000000000
+         FOREIGN_DEPLOYMENT_GAS_PRICE=10000000000
          GET_RECEIPT_INTERVAL_IN_MILLISECONDS=3000
-         
+         #long name
+         BRIDGEABLE_TOKEN_NAME=TEST
+         #short name
+         BRIDGEABLE_TOKEN_SYMBOL=Test
+         BRIDGEABLE_TOKEN_DECIMALS=18
+
          HOME_RPC_URL=https://<url.to.homenet>
-         HOME_OWNER_MULTISIG=<HOME_OWNER>
-         HOME_UPGRADEABLE_ADMIN_VALIDATORS=<HOME_OWNER_ADMIN_VALIDATOR>
-         HOME_UPGRADEABLE_ADMIN_BRIDGE=<HOME_OWNER_ADMIN_BRIDGE>
-         HOME_DAILY_LIMIT=1000000000000000000000000
-         HOME_MAX_AMOUNT_PER_TX=100000000000000000000000
-         HOME_MIN_AMOUNT_PER_TX=5000000000000000
+         HOME_BRIDGE_OWNER=<HOME_OWNER>
+         HOME_VALIDATORS_OWNER=<HOME_ADMIN_VALIDATOR>
+         HOME_UPGRADEABLE_ADMIN=<HOME_ADMIN_BRIDGE>
+
+         HOME_DAILY_LIMIT=30000000000000000000000000
+         HOME_MAX_AMOUNT_PER_TX=1500000000000000000000000
+         HOME_MIN_AMOUNT_PER_TX=500000000000000000
          HOME_REQUIRED_BLOCK_CONFIRMATIONS=1
          HOME_GAS_PRICE=0
-         
+
+         #for bridge erc to native mode
+         #BLOCK_REWARD_ADDRESS=
+
          FOREIGN_RPC_URL=https://<url.to.foreignnet>
-         FOREIGN_OWNER_MULTISIG=<FOREIGN_OWNER>
-         FOREIGN_UPGRADEABLE_ADMIN_VALIDATORS=<FOREIGN_OWNER_ADMIN_VALIDATOR>
-         FOREIGN_UPGRADEABLE_ADMIN_BRIDGE=<FOREIGN_OWNER_ADMIN_BRIDGE>
-         FOREIGN_DAILY_LIMIT=1000000000000000000000000
-         FOREIGN_MAX_AMOUNT_PER_TX=100000000000000000000000
-         FOREIGN_MIN_AMOUNT_PER_TX=0
+         FOREIGN_BRIDGE_OWNER=<FOREIGN_OWNER>
+         FOREIGN_VALIDATORS_OWNER=<FOREIGN_ADMIN_VALIDATOR>
+         FOREIGN_UPGRADEABLE_ADMIN=<FOREIGN_ADMIN_BRIDGE>
+
+         FOREIGN_DAILY_LIMIT=15000000000000000000000000
+         FOREIGN_MAX_AMOUNT_PER_TX=750000000000000000000000
+         FOREIGN_MIN_AMOUNT_PER_TX=500000000000000000
          FOREIGN_REQUIRED_BLOCK_CONFIRMATIONS=8
          FOREIGN_GAS_PRICE=18000000000
-         
-         ERC20_TOKEN_ADDRESS=<ADDRESS OF ERC20 TOKEN> 
-         
+         #for bridge erc_to_erc and erc_to_native mode
+         ERC20_TOKEN_ADDRESS=0x89d24a6b4ccb1b6faa2625fe562bdd9a23260359
+         VALIDATORS_REWARD_ACCOUNTS=<validators addresses>#this option must be instead of HOME_REWARDABLE=false using
+         #validators
          REQUIRED_NUMBER_OF_VALIDATORS=1
+         #If several validators are used, list them separated by space without quotes
+         #E.g. VALIDATORS=0x 0x 0x
          VALIDATORS=<address of validator>
+         HOME_REWARDABLE=false
+         FOREIGN_REWARDABLE=false
+         DEPLOY_REWARDABLE_TOKEN=false
          ```
 
-         **Make sure to replace all variables templated with tags (<>) with actual values.** Here is the address of DAI Stablecoin (`ERC20_TOKEN_ADDRESS`) (https://etherscan.io/token/0x89d24a6b4ccb1b6faa2625fe562bdd9a23260359)
+         **Make sure to replace all variables templated with tags (<>) with actual values, some of them you may take from 9 step.** Here is the address of DAI Stablecoin (`ERC20_TOKEN_ADDRESS`) 
 
-        ```
+        mainnet - https://etherscan.io/token/0x89d24a6b4ccb1b6faa2625fe562bdd9a23260359
+
+        kovan - https://kovan.etherscan.io/address/0xc4375b7de8af5a38a93548eb8453a498222c4ff2
+
+        Some explanation about variables https://github.com/poanetwork/poa-bridge-contracts/blob/master/deploy/README.md
 
     - Deploy contracts:
 
         ```bash
-        $ npm i
-        $ npm run compile
-        $ cd deploy
-        $ npm i
-        $ node deploy.js
+        npm i
+        npm run compile
+        cd deploy
+        npm i
+        node deploy.js
         ```
 
 12. Deploy consensus contracts (on MoC node):
 
-    - Clone the repo:
+    - Clone the repo. if it exists, you have to rename old one:
 
         ```bash
-        $ git clone https://github.com/poanetwork/poa-network-consensus-contracts
-        $ cd poa-network-consensus-contracts
-        $ npm i
+        git clone https://github.com/poanetwork/poa-network-consensus-contracts
+        cd poa-network-consensus-contracts
+        npm i
         ```
 
     - Set `gasPrice` to `0` in `truffle.js`:
@@ -267,51 +292,14 @@
         $ DEPLOY_POA=true SAVE_TO_FILE=true MASTER_OF_CEREMONY=0xMASTER_OF_CEREMONY ./node_modules/.bin/truffle migrate --reset --network sokol
         ```
 
-13. Set the address of `RewardByBlock` contract in the bridge.
+13. Set the address of `RewardByBlock` contract in the bridge. 
 
-    - Edit `deploy/src/utils/setBlockReward.js` to add homeowner private key and its address:
+    Launch `deploy/src/utils/setBlockReward.js`:
 
-        ```diff
-        diff --git a/deploy/src/utils/setBlockReward.js b/deploy/src/utils/setBlockReward.js
-        index 4709361..9ee2b9d 100644
-        --- a/deploy/src/utils/setBlockReward.js
-        +++ b/deploy/src/utils/setBlockReward.js
-        @@ -3,13 +3,16 @@ const { privateKeyToAddress, sendRawTxHome } = require('../deploymentUtils')
-         const HomeBridge = require('../../../build/contracts/HomeBridgeErcToNative.json')
-         const env = require('../loadEnv')
- 
-        -const { BLOCK_REWARD_ADDRESS, DEPLOYMENT_ACCOUNT_PRIVATE_KEY, HOME_BRIDGE_ADDRESS } = env
-        +const { BLOCK_REWARD_ADDRESS/*, DEPLOYMENT_ACCOUNT_PRIVATE_KEY*/, HOME_BRIDGE_ADDRESS } = env
-
-        -const DEPLOYMENT_ACCOUNT_ADDRESS = privateKeyToAddress(DEPLOYMENT_ACCOUNT_PRIVATE_KEY)
-        +//const DEPLOYMENT_ACCOUNT_ADDRESS = privateKeyToAddress(DEPLOYMENT_ACCOUNT_PRIVATE_KEY)
-        +
-        +const DEPLOYMENT_ACCOUNT_PRIVATE_KEY = "64 hex symbols"; // homeowner's private key
-        +const DEPLOYMENT_ACCOUNT_ADDRESS = "0xHOME_OWNER"; // homeowner's address
-
-         async function setBlockReward() {
-           const homeNonce = await web3Home.eth.getTransactionCount(DEPLOYMENT_ACCOUNT_ADDRESS)
-        -
-        +  console.log('homeNonce = ', homeNonce);
-           const homeBridge = new web3Home.eth.Contract(HomeBridge.abi, HOME_BRIDGE_ADDRESS)
-
-           const setBlockRewardAddressData = await homeBridge.methods
-        @@ -19,7 +22,7 @@ async function setBlockReward() {
-           await sendRawTxHome({
-             data: setBlockRewardAddressData,
-             to: homeBridge.options.address,
-        -    privateKey: deploymentPrivateKey,
-        +    privateKey: new Buffer.from(DEPLOYMENT_ACCOUNT_PRIVATE_KEY, "hex"),
-             url: HOME_RPC_URL,
-             nonce: homeNonce
-           })
-        ```
-
-    - Launch `deploy/src/utils/setBlockReward.js`:
-
-        ```bash
-        $ HOME_BRIDGE_ADDRESS=0xHOME_BRIDGE_CONTRACT_ADDRESS BLOCK_REWARD_ADDRESS=0xBLOCK_REWARD node deploy/src/utils/setBlockReward.js
-        ```
+    ```bash
+        HOME_BRIDGE_ADDRESS=0xHOME_BRIDGE_CONTRACT_ADDRESS BLOCK_REWARD_ADDRESS=0xBLOCK_REWARD  DEPLOYMENT_ACCOUNT_PRIVATE_KEY=HOME_OWNER_KEY node deploy/src/utils/setBlockReward.js
+    ```
+       0xBLOCK_REWARD from output at 12 step in contracts.json file.
 
 14. Update `spec.json` to add the addresses of `PoaNetworkConsensus` and `RewardByBlock` contracts (making hard fork).
 
@@ -328,7 +316,7 @@
               ]
             },
             "1234": {
-              "safeContract": "0xPOA_NETWORK_CONSENSUS_ADDRESS"
+              "safeContract": "0xPOA_NETWORK_CONSENSUS_ADDRESS(POA_ADDRESS)"
             }
           }
         },
@@ -342,7 +330,11 @@
 
 17. On the node of `Master of Ceremony` create `three` initial keys for network's validators using the scripts from https://github.com/poanetwork/poa-scripts-moc/tree/core:
 
-     - Change an address (poa-network-consensus-contracts/contracts.json `KEYS_MANAGER_ADDRESS`) and abi [] section (poa-network-consensus-contracts/build/contracts/KeysManager.json) of `KeysManager` contract inside the root `config.json` file.
+
+        git clone https://github.com/poanetwork/poa-scripts-moc.git
+        cd poa-scripts-moc
+
+    - Change an address (poa-network-consensus-contracts/contracts.json `KEYS_MANAGER_ADDRESS`) and abi [] section (poa-network-consensus-contracts/build/contracts/KeysManager.json) of `KeysManager` contract inside the root `config.json` file.
 
     - Set `gasPrice` to `0` in `generateInitialKey/utils/addInitialKey.js`:
 
@@ -389,8 +381,8 @@
     - Launch `generateInitialKey/index.js`:
 
         ```bash
-        $ cd generateInitialKey
-        $ node index #Repeat as many times as needed. Each run will generate a new key
+        cd generateInitialKey
+        node index.js #Repeat as many times as needed. Each run will generate a new key
         ```
 
         The generated keys (json keystores and their passwords) will be saved into `output` directory.
@@ -491,7 +483,8 @@
              });
         ```
     
-    - Update [KeysManager.abi.json](https://github.com/poanetwork/deployment-terraform/blob/master/helper-scripts/gen-prod-keys/KeysManager.abi.json).
+    - Replace KeysManager.abi.json with abi[] part from poa-network-consensus-contracts/build/contracts/KeysManager.json
+      [example](https://github.com/poanetwork/deployment-terraform/blob/master/helper-scripts/gen-prod-keys/KeysManager.abi.json)
 
     - Put initial keys into `keystore` subdirectory.
     
@@ -543,7 +536,7 @@
 
 23. Remove initial keys, deployment account's address, and HomeOwner's address from `Certifier` contract calling its `revoke` method. [How to call contract's method with MEW](#how-to-call-contracts-method-with-myetherwallet).
 
-24. Launch bridge nodes.
+24. Launch bridge nodes(https://github.com/poanetwork/tokenbridge).
 
 25. Call `setFee(1000000000000000000)` method of `Registrar` contract to restore previously zeroed fee.
 
@@ -552,7 +545,7 @@
 
 ## How to launch Bridge UI Application
 
-Please use the repo https://github.com/poanetwork/bridge-ui/tree/add-support-erc20-native to get `Bridge UI` up and running.
+Please use the repo https://github.com/poanetwork/tokenbridge to get `Bridge UI` up and running.
 
 Example `.env` file:
 
