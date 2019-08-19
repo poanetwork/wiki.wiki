@@ -115,8 +115,8 @@
     - Deploy contracts:
 
         ```bash
-        $ npm i
-        $ node_modules/.bin/truffle migrate --reset --network development
+         npm i
+         node_modules/.bin/truffle migrate --reset --network development
         ```
 
 5. Launch a bootnode(start parity on it) with externally enabled RPC and with the same `spec.json` described above.
@@ -187,27 +187,27 @@
          HOME_REQUIRED_BLOCK_CONFIRMATIONS=1
          HOME_GAS_PRICE=0
 
-         #for bridge erc to native mode
-         #BLOCK_REWARD_ADDRESS=
-
          FOREIGN_RPC_URL=https://<url.to.foreignnet>
          FOREIGN_BRIDGE_OWNER=<FOREIGN_OWNER>
          FOREIGN_VALIDATORS_OWNER=<FOREIGN_ADMIN_VALIDATOR>
          FOREIGN_UPGRADEABLE_ADMIN=<FOREIGN_ADMIN_BRIDGE>
-
          FOREIGN_DAILY_LIMIT=15000000000000000000000000
          FOREIGN_MAX_AMOUNT_PER_TX=750000000000000000000000
          FOREIGN_MIN_AMOUNT_PER_TX=500000000000000000
          FOREIGN_REQUIRED_BLOCK_CONFIRMATIONS=8
          FOREIGN_GAS_PRICE=18000000000
+
          #for bridge erc_to_erc and erc_to_native mode
+         #mainnet
          ERC20_TOKEN_ADDRESS=0x89d24a6b4ccb1b6faa2625fe562bdd9a23260359
-         VALIDATORS_REWARD_ACCOUNTS=<validators addresses>#this option must be instead of HOME_REWARDABLE=false using
+         #kovan
+         #ERC20_TOKEN_ADDRESS=0xc4375b7de8af5a38a93548eb8453a498222c4ff2
          #validators
          REQUIRED_NUMBER_OF_VALIDATORS=1
          #If several validators are used, list them separated by space without quotes
          #E.g. VALIDATORS=0x 0x 0x
          VALIDATORS=<address of validator>
+
          HOME_REWARDABLE=false
          FOREIGN_REWARDABLE=false
          DEPLOY_REWARDABLE_TOKEN=false
