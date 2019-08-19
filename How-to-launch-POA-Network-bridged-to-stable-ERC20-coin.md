@@ -297,7 +297,7 @@
     Launch `deploy/src/utils/setBlockReward.js`:
 
     ```bash
-        HOME_BRIDGE_ADDRESS=0xHOME_BRIDGE_CONTRACT_ADDRESS BLOCK_REWARD_ADDRESS=0xBLOCK_REWARD  DEPLOYMENT_ACCOUNT_PRIVATE_KEY=HOME_OWNER_KEY node deploy/src/utils/setBlockReward.js
+        HOME_BRIDGE_ADDRESS=0xHOME_BRIDGE_CONTRACT_ADDRESS BLOCK_REWARD_ADDRESS=0xBLOCK_REWARD  DEPLOYMENT_ACCOUNT_PRIVATE_KEY=HOME_OWNER_PRIVATE_KEY node deploy/src/utils/setBlockReward.js
     ```
        0xBLOCK_REWARD from output at 12 step in contracts.json file.
 
