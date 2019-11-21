@@ -42,11 +42,18 @@
     You may stop parity at all validators. 
 
     Original node.toml https://raw.githubusercontent.com/poanetwork/wiki/master/assets/configs/node.toml
-3. Launch the `Master of Ceremony` node (sudo service poa-parity restart).
+3. Launch the `Master of Ceremony` node
+```
+sudo systemctl restart poa-parity
+```
 
 4. Deploy `Registrar` and `Certifier` contracts.
 
-    - Download https://github.com/parity-contracts/name-registry repository locally on `Master of Ceremony` node.
+    - Connect to MoC node and clone https://github.com/parity-contracts/name-registry repository
+```
+git clone https://github.com/parity-contracts/name-registry
+cd name-registry
+```
     - Set `gasPrice` to `0` in `truffle-config.js`:
 
         ```diff
@@ -66,23 +73,24 @@
            },
          };
         ```
-    - Unlock `Master of Ceremony` by uncommenting `unlock=[...]` line in `node.toml` and restarting Parity.
+    - Unlock `Master of Ceremony` by uncommenting `unlock=[...]` line in `node.toml` and restarting Parity service (`sudo systemctl restart poa-parity`).
     - Deploy contracts:
 
         ```bash
          npm i
          node_modules/.bin/truffle migrate --reset --network development
         ```
+Deployment artifacts will be stored in the `build` subfoldrer.
 
-5. Launch a bootnode(start parity on it) with externally enabled RPC and with the same `spec.json` described above.
+5. Connect to rpc bootnode and copy `spec.json` from MoC node above to the bootnode (it's located in `/home/bootnode/spec.json`), then start parity service.
 
 6. Temporary set zero fee in `Registry` contract for registering addresses at rpc bootnode.
-    - Addresses of `Certifier` and `Registry` you can get as an output of step 4. Also you can go to the cloned `name-registry` directory and execute the following command:
+    - Addresses of `Certifier` and `Registry` you can get as an output of step 4. Alternatively, you can go to the cloned `name-registry` subdirectory on MoC node and execute the following command:
    `grep -Rn \"address\": build/contracts/{SimpleCertifier.json,SimpleRegistry.json}`
     - Call `Registrar.setFee(0)` using MoC key. [How to do that with MEW](#how-to-call-contracts-method-with-myetherwallet).
 
 7. Add an address of `Certifier` contract to `Registrar`:
-    - `Master of Ceremony` should firstly call `reserve` method with `_name = 0x6d3815e6a4f3c7fcec92b83d73dda2754a69c601f07723ec5a2274bd6e81e155` (`== keccak256("service_transaction_checker")`).
+    - `Master of Ceremony` should first call `reserve` method with `_name = 0x6d3815e6a4f3c7fcec92b83d73dda2754a69c601f07723ec5a2274bd6e81e155` (`== keccak256("service_transaction_checker")`).
     - Then call `setAddress` method with `_name = 0x6d3815e6a4f3c7fcec92b83d73dda2754a69c601f07723ec5a2274bd6e81e155`, `_key = "A"`   ( **A** without quotes), `_value = 0xCERTIFIER_ADDRESS`.
     
 8. Update `spec.json`:
