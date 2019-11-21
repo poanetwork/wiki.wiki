@@ -500,7 +500,7 @@ Deployment artifacts will be stored in the `build` subfoldrer.
 
 23. Remove initial keys, deployment account's address, and HomeOwner's address from `Certifier` contract calling its `revoke` method. [How to call contract's method with MEW](#how-to-call-contracts-method-with-myetherwallet).
 
-24. Launch bridge nodes(https://github.com/poanetwork/tokenbridge).
+24. Launch bridge oracles (https://github.com/poanetwork/tokenbridge/tree/master/deployment).
 
 25. Call `setFee(1000000000000000000)` method of `Registrar` contract to restore previously zeroed fee.
 
