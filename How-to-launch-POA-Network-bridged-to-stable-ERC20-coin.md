@@ -627,6 +627,7 @@ In order to use DApp in your network you should perform the next steps:
 
 
 ## How to call contract's method with MyEtherWallet
+**NOTE**: MyEtherWallet disconnected their web interface, try to use https://mycrypto.com/contracts/interact instead, the steps should be basically the same.
 
 Some steps of this guide require to call some methods of `Registrar` and `Certifier` smart contracts. This section tells how to do that with MyEtherWallet.
 
