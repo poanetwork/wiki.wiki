@@ -473,7 +473,7 @@ Deployment artifacts will be stored in the `build` subfoldrer.
         └── validator-38dd91a11dbd81a6a177d94cfa391dfa771631c8
         ...
         ```
-**Important**: it is important that you don't convert all initial keys without launching corresponding validator nodes (see next step). It's best to convert one key, then launch validator node and make sure it's running, then return to this step and convert the next key. Otherwise, you might encounter strange bugs.
+**Important**: it is important that you don't just convert all initial keys without launching validator nodes (see next step). It's best to convert one key, then launch corresponding validator node and make sure it's mining, then return to this step and convert the next key, launch second validator node, and so on. Otherwise, you might encounter strange bugs.
 
 20. Distribute generated mining keys to validator nodes. 
 
