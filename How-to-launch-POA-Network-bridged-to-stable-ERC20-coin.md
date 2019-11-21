@@ -93,7 +93,7 @@ Deployment artifacts will be stored in the `build` subfoldrer.
     - `Master of Ceremony` should first call `reserve` method with `_name = 0x6d3815e6a4f3c7fcec92b83d73dda2754a69c601f07723ec5a2274bd6e81e155` (`== keccak256("service_transaction_checker")`).
     - Then call `setAddress` method with `_name = 0x6d3815e6a4f3c7fcec92b83d73dda2754a69c601f07723ec5a2274bd6e81e155`, `_key = "A"`   ( **A** without quotes), `_value = 0xCERTIFIER_ADDRESS`.
     
-8. Update `spec.json`:
+8. Update `spec.json` on both MoC node and rpc bootnode:
     - Include an address of `Registrar` contract into `params` section of `spec.json`:
     
         ```json
@@ -107,7 +107,7 @@ Deployment artifacts will be stored in the `build` subfoldrer.
           },
           ...
         ```
-    - Restart Parity at MOC and Bootnode.
+    - Restart Parity on both nodes.
     
 9. On this step validators and owners are generating keys for the bridge.
   - Generally, you will need at least 8 wallets for further deployment: `DEPLOYMENT_ACCOUNT`,`FOREIGN_ADMIN_BRIDGE`,`FOREIGN_ADMIN_VALIDATOR`,`FOREIGN_OWNER`,`HOME_ADMIN_BRIDGE`,`HOME_ADMIN_VALIDATOR`,`HOME_OWNER`,`VALIDATOR`. You can generate it via MEW. Make sure to save JSON keystore file, private key and password. **Warning: This data cannot be recovered, so keep it safely.**
@@ -473,6 +473,7 @@ Deployment artifacts will be stored in the `build` subfoldrer.
         └── validator-38dd91a11dbd81a6a177d94cfa391dfa771631c8
         ...
         ```
+**Important**: it is important that you don't convert all initial keys without launching corresponding validator nodes (see next step). It's best to convert one key, then launch validator node and make sure it's running, then return to this step and convert the next key. Otherwise, you might encounter strange bugs.
 
 20. Distribute generated mining keys to validator nodes. 
 
