@@ -1,3 +1,5 @@
+> ❗️Page moved to: https://www.poa.network/for-validators/hard-forks
+
 What to update if there is upcoming Hard Fork:
 
 1. https://github.com/poanetwork/poa-chain-spec
