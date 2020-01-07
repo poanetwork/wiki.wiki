@@ -1,3 +1,11 @@
+<br />
+<br />
+
+# This instruction is obsolete. Please go to https://www.xdaichain.com/for-developers/stable-chain-network-deployment
+
+<br />
+<br />
+
 ## Contents
 - [Setup steps](#setup-steps)
 - [Blockscout explorer](#blockscout-explorer)
